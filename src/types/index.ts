@@ -63,3 +63,15 @@ export type HoursSummary = {
 
 // --- Date ---
 export type ISODateString = `${number}-${number}-${number}`; // "2024-06-17"
+export type DateTimeString =
+  `${number}-${number}-${number}T${number}:${number}:${number}.${number}Z`; // "2026-12-08T00:12:24.499Z"
+
+// --- BackupFile ---
+export type BackupFile = {
+  app: "ChefPlanning";
+  schemaVersion: number;
+  exportedAt: DateTimeString;
+  employees: Employee[];
+  shifts: Shift[];
+  assignments: Assignment[];
+};
