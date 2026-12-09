@@ -1,4 +1,8 @@
-import type { ISODateString } from "@/types";
+import type { DateTimeString, ISODateString } from "@/types";
+
+// current instant as a UTC ISO timestamp ("2026-12-09T00:47:12.345Z")
+export const nowDateTime = (): DateTimeString =>
+  new Date().toISOString() as DateTimeString;
 
 // format a Date object as a local ISO date string (YYYY-MM-DD)
 export function formatLocalIso(date: Date): ISODateString {

@@ -8,6 +8,7 @@ export {
 } from "./timeUtils";
 export { calcShiftAmPm, groupShiftsByType } from "./shiftUtils";
 export {
+  nowDateTime,
   formatLocalIso,
   getMondayISO,
   parseLocalIso,
@@ -18,3 +19,4 @@ export {
   getISOWeekNumber,
   formatWeekLabel,
 } from "./dateUtils";
+export { backupFile, downloadBackupFile } from "./backupUtils";

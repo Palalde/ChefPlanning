@@ -3,7 +3,8 @@ import { Modal, Button } from "@/components/ui";
 import { EmployeeList } from "@/features/employees";
 import { PlanningTable, WeekNav } from "@/features/planning";
 import { ShiftManager } from "@/features/shifts";
-import { groupShiftsByType } from "@/utils";
+import { groupShiftsByType, downloadBackupFile, backupFile } from "@/utils";
+import { SCHEMA_VERSION } from "@/constants";
 import { useState } from "react";
 import { useAppContext } from "./context/AppContext.jsx";
 
@@ -18,9 +19,11 @@ function App() {
 
   // context
   const {
+    employees,
     deleteEmployee,
     shifts,
     deleteShift,
+    assignments,
     updateAssignment,
     deleteAssignment,
     deleteAssignmentsByEmployee,
@@ -44,6 +47,12 @@ function App() {
   // assignation handler
   const handleCellClick = (assignment) => {
     setSelectedAssignment(assignment);
+  };
+
+  // backup handler
+  const handleBackup = () => {
+    const backup = backupFile(SCHEMA_VERSION, employees, shifts, assignments);
+    downloadBackupFile(backup);
   };
 
   return (
@@ -76,6 +85,9 @@ function App() {
                 onClick={() => setIsEmpModOpen(true)}
               >
                 👥 Gérer les employés
+              </Button>
+              <Button variant="secondary" size="sm" onClick={handleBackup}>
+                💾 Sauvegarde
               </Button>
             </div>
           </div>
