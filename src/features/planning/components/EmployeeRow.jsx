@@ -9,16 +9,13 @@ import { useAppContext } from "@/context/AppContext";
 
 function EmployeeRow({ employee, onCellClick, setIsShiftModOpen, weekDates }) {
   // context
-  const { assignments, addAssignment, shifts } = useAppContext();
+  const { weeklyAssignments, addAssignment, shifts } = useAppContext();
   // assignations de l'employé
-  const employeeAssignments = assignments.filter(
+  const employeeAssignments = weeklyAssignments.filter(
     (a) => a.employeeId === employee.id,
   );
   // Calcul des heures (total, AM, PM) via utilitaire centralisé
-  const { total: totalMinutes } = getEmployeeHours(
-    employeeAssignments,
-    shifts,
-  );
+  const { total: totalMinutes } = getEmployeeHours(employeeAssignments, shifts);
   const isOvertime = totalMinutes > employee.weeklyMinutes;
   // Types de shifts qui occupent AM + PM (apparaissent sur les deux lignes)
   const multiLineTypes = ["full", "split"];
@@ -34,7 +31,7 @@ function EmployeeRow({ employee, onCellClick, setIsShiftModOpen, weekDates }) {
       // assignation pour ce jour + period
       // On matche les shifts du même type que la period (am/pm)
       // + les shifts multi-ligne (full/split) qui occupent AM et PM
-      const dailyAssignment = assignments.find((a) => {
+      const dailyAssignment = weeklyAssignments.find((a) => {
         if (a.employeeId !== employee.id || a.day !== day.id) return false;
         const assignedShift = shifts.find((s) => s.id === a.shiftId);
         if (!assignedShift) return false;

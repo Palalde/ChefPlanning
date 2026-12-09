@@ -7,7 +7,7 @@ import { useAppContext } from "@/context/AppContext";
 
 function EmployeeList({ onDeleteEmployee }) {
   // context
-  const { employees, addEmployee, updateEmployee, assignments, shifts } =
+  const { employees, addEmployee, updateEmployee, weeklyAssignments, shifts } =
     useAppContext();
 
   // State pour gérer l'ouverture/fermeture du modal
@@ -73,7 +73,7 @@ function EmployeeList({ onDeleteEmployee }) {
         <div className="space-y-2">
           {employees.map((employee) => {
             // assignations de l'employé
-            const employeeAssignments = assignments.filter(
+            const employeeAssignments = weeklyAssignments.filter(
               (a) => a.employeeId === employee.id,
             );
             return (

@@ -20,6 +20,7 @@ export function AppProvider({ children }) {
   // Assignments (reçoit shifts pour la résolution des conflits par type)
   const {
     assignments,
+    weeklyAssignments,
     addAssignment,
     updateAssignment,
     deleteAssignment,
@@ -47,6 +48,7 @@ export function AppProvider({ children }) {
       goToday,
       // assignments
       assignments,
+      weeklyAssignments,
       addAssignment,
       updateAssignment,
       deleteAssignment,
@@ -71,6 +73,7 @@ export function AppProvider({ children }) {
     goToday,
     // assignments
     assignments,
+    weeklyAssignments,
     addAssignment,
     updateAssignment,
     deleteAssignment,

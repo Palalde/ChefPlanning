@@ -116,7 +116,8 @@ export default function useAssignments(shifts = [], currentWeek = "") {
   );
 
   return {
-    assignments: weeklyAssignments,
+    assignments,
+    weeklyAssignments,
     addAssignment,
     updateAssignment,
     deleteAssignment,
