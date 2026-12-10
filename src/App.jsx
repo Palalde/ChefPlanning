@@ -3,9 +3,14 @@ import { Modal, Button } from "@/components/ui";
 import { EmployeeList } from "@/features/employees";
 import { PlanningTable, WeekNav } from "@/features/planning";
 import { ShiftManager } from "@/features/shifts";
-import { groupShiftsByType, downloadBackupFile, backupFile } from "@/utils";
+import {
+  groupShiftsByType,
+  downloadBackupFile,
+  backupFile,
+  readBackupFile,
+} from "@/utils";
 import { SCHEMA_VERSION } from "@/constants";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useAppContext } from "./context/AppContext.jsx";
 
 function App() {
@@ -16,6 +21,8 @@ function App() {
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   // shift modal state
   const [isShiftModOpen, setIsShiftModOpen] = useState(false);
+  // ref for restore input
+  const restoreInputRef = useRef(null);
 
   // context
   const {
@@ -55,6 +62,25 @@ function App() {
     downloadBackupFile(backup);
   };
 
+  // restore handler for backup files
+  const handleRestore = async (file) => {
+    try {
+      const backup = await readBackupFile(file);
+      console.log("Backup restored:");
+      console.table(backup);
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  // file change handler for restore input
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    handleRestore(file);
+    e.target.value = "";
+  };
+
   return (
     <div className="min-h-screen bg-bg-secondary text-text-primary">
       {/* Header */}
@@ -89,6 +115,20 @@ function App() {
               <Button variant="secondary" size="sm" onClick={handleBackup}>
                 💾 Sauvegarde
               </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => restoreInputRef.current?.click()}
+              >
+                ♻️ Restaurer
+              </Button>
+              <input
+                ref={restoreInputRef}
+                type="file"
+                accept="application/json, .json"
+                hidden
+                onChange={handleFileChange}
+              />
             </div>
           </div>
 

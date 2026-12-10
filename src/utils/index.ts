@@ -19,4 +19,4 @@ export {
   getISOWeekNumber,
   formatWeekLabel,
 } from "./dateUtils";
-export { backupFile, downloadBackupFile } from "./backupUtils";
+export { backupFile, downloadBackupFile, readBackupFile } from "./backupUtils";
