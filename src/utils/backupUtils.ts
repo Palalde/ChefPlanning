@@ -1,4 +1,4 @@
-import type { BackupFile, Employee, Shift, Assignment } from "../types/index";
+import type { BackupFile, Employee, Shift, Assignment } from "@/types";
 import { nowDateTime, formatLocalIso } from "./dateUtils";
 import { SCHEMA_VERSION } from "@/constants";
 
@@ -51,7 +51,7 @@ const parseJson = (text: string): unknown => {
   try {
     return JSON.parse(text);
   } catch (error) {
-    throw new Error("it's not a valid JSON file", { cause: error });
+    throw new Error("le fichier JSON est invalide", { cause: error });
   }
 };
 
@@ -60,16 +60,18 @@ export const readBackupFile = async (file: File): Promise<BackupFile> => {
   const parsedData = parseJson(await file.text());
 
   if (!isRecord(parsedData) || parsedData.app !== "ChefPlanning")
-    throw new Error("this is not a ChefPlanning backup file");
+    throw new Error("ceci n'est pas un fichier de sauvegarde ChefPlanning");
 
   if (typeof parsedData.schemaVersion !== "number")
-    throw new Error("the backup file version is missing.");
+    throw new Error("la version du fichier de sauvegarde est manquante.");
 
   if (parsedData.schemaVersion > SCHEMA_VERSION)
-    throw new Error("this backup file comes from a newer version of the app.");
+    throw new Error(
+      "ce fichier de sauvegarde provient d'une version plus récente de l'application.",
+    );
 
   if (!isBackupFile(parsedData))
-    throw new Error("the backup file is corrupted or incomplete.");
+    throw new Error("le fichier de sauvegarde est corrompu ou incomplet.");
 
   return parsedData;
 };
