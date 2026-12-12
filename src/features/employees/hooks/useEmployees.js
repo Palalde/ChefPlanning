@@ -35,10 +35,19 @@ export default function useEmployees() {
     [setEmployees],
   );
 
+  // replacer les employés par les employés de la sauvegarde
+  const replaceEmployees = useCallback(
+    (newEmployees) => {
+      setEmployees(newEmployees);
+    },
+    [setEmployees],
+  );
+
   return {
     employees,
     addEmployee,
     updateEmployee,
     deleteEmployee,
+    replaceEmployees,
   };
 }

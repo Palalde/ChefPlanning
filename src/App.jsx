@@ -21,6 +21,8 @@ function App() {
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   // shift modal state
   const [isShiftModOpen, setIsShiftModOpen] = useState(false);
+  // backup modal state
+  const [backupData, setBackupData] = useState(null);
   // ref for restore input
   const restoreInputRef = useRef(null);
 
@@ -35,6 +37,9 @@ function App() {
     deleteAssignment,
     deleteAssignmentsByEmployee,
     deleteAssignmentsByShift,
+    replaceAssignments,
+    replaceEmployees,
+    replaceShifts,
   } = useAppContext();
 
   // HANDLERS
@@ -56,7 +61,7 @@ function App() {
     setSelectedAssignment(assignment);
   };
 
-  // backup handler
+  // download backup handler
   const handleBackup = () => {
     const backup = backupFile(SCHEMA_VERSION, employees, shifts, assignments);
     downloadBackupFile(backup);
@@ -66,11 +71,19 @@ function App() {
   const handleRestore = async (file) => {
     try {
       const backup = await readBackupFile(file);
-      console.log("Backup restored:");
-      console.table(backup);
+      setBackupData(backup);
     } catch (error) {
       alert(error.message);
     }
+  };
+
+  // handler for confirming backup restore
+  const handleRestoreBackup = () => {
+    if (!backupData) return;
+    replaceEmployees(backupData.employees);
+    replaceShifts(backupData.shifts);
+    replaceAssignments(backupData.assignments);
+    setBackupData(null);
   };
 
   // file change handler for restore input
@@ -97,7 +110,7 @@ function App() {
             {/* Navigation semaines */}
             <WeekNav />
             {/* Button de CRUD */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="secondary"
                 size="sm"
@@ -227,6 +240,74 @@ function App() {
               </div>
             </div>
           </Modal>
+          {/* Modal restauration backup (rendu seulement si un fichier valide est chargé) */}
+          {backupData && (
+            <Modal
+              isOpen
+              onClose={() => setBackupData(null)}
+              title="♻️ Restaurer une sauvegarde"
+              size="sm"
+            >
+              <div className="space-y-4">
+                <p className="text-sm text-text-secondary">
+                  Le contenu du fichier va remplacer toutes les données
+                  actuelles.
+                </p>
+
+                {/* Comparaison actuel → fichier */}
+                <div className="rounded-lg border border-border overflow-hidden text-sm">
+                  <div className="grid grid-cols-3 bg-bg-secondary px-3 py-2 text-[11px] font-semibold text-text-secondary uppercase tracking-wide">
+                    <span />
+                    <span className="text-right">Actuel</span>
+                    <span className="text-right">Fichier</span>
+                  </div>
+                  {[
+                    ["Employés", employees, backupData.employees],
+                    ["Shifts", shifts, backupData.shifts],
+                    ["Assignations", assignments, backupData.assignments],
+                  ].map(([label, current, incoming]) => (
+                    <div
+                      key={label}
+                      className="grid grid-cols-3 px-3 py-2 border-t border-border"
+                    >
+                      <span className="text-text-secondary">{label}</span>
+                      <span className="text-right text-text-muted line-through">
+                        {current.length}
+                      </span>
+                      <span className="text-right font-semibold text-text-primary">
+                        {incoming.length}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Avertissement irréversible */}
+                <p className="rounded-lg border border-danger/40 bg-danger/10 px-3 py-2 text-sm text-text-primary">
+                  ⚠️ Action irréversible. Pensez à faire une{" "}
+                  <strong>💾 Sauvegarde</strong> des données actuelles avant de
+                  continuer.
+                </p>
+
+                {/* Actions */}
+                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end pt-2 border-t border-border">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setBackupData(null)}
+                  >
+                    Annuler
+                  </Button>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    onClick={handleRestoreBackup}
+                  >
+                    Remplacer les données
+                  </Button>
+                </div>
+              </div>
+            </Modal>
+          )}
         </main>
       </Container>
     </div>

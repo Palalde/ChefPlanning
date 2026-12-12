@@ -11,10 +11,16 @@ const AppContext = createContext(null);
 export function AppProvider({ children }) {
   // all custom Hooks
   // employees
-  const { employees, addEmployee, updateEmployee, deleteEmployee } =
-    useEmployees();
+  const {
+    employees,
+    addEmployee,
+    updateEmployee,
+    deleteEmployee,
+    replaceEmployees,
+  } = useEmployees();
   // shifts
-  const { shifts, updateShift, addShift, deleteShift } = useShifts();
+  const { shifts, updateShift, addShift, deleteShift, replaceShifts } =
+    useShifts();
   // weekNav
   const { currentWeek, goNext, goPrev, goToday } = useWeekNav();
   // Assignments (reçoit shifts pour la résolution des conflits par type)
@@ -26,6 +32,7 @@ export function AppProvider({ children }) {
     deleteAssignment,
     deleteAssignmentsByEmployee,
     deleteAssignmentsByShift,
+    replaceAssignments,
   } = useAssignments(shifts, currentWeek);
 
   // useMemo
@@ -36,11 +43,13 @@ export function AppProvider({ children }) {
       addEmployee,
       updateEmployee,
       deleteEmployee,
+      replaceEmployees,
       // shifts
       shifts,
       updateShift,
       addShift,
       deleteShift,
+      replaceShifts,
       // semaine
       currentWeek,
       goNext,
@@ -54,6 +63,7 @@ export function AppProvider({ children }) {
       deleteAssignment,
       deleteAssignmentsByEmployee,
       deleteAssignmentsByShift,
+      replaceAssignments,
     };
   }, [
     // Employees
@@ -61,11 +71,13 @@ export function AppProvider({ children }) {
     addEmployee,
     updateEmployee,
     deleteEmployee,
+    replaceEmployees,
     // shifts
     shifts,
     updateShift,
     addShift,
     deleteShift,
+    replaceShifts,
     // semaine
     currentWeek,
     goNext,
@@ -79,6 +91,7 @@ export function AppProvider({ children }) {
     deleteAssignment,
     deleteAssignmentsByEmployee,
     deleteAssignmentsByShift,
+    replaceAssignments,
   ]);
 
   // provider

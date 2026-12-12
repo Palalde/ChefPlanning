@@ -18,6 +18,8 @@ function assignmentsReducer(assignments, action) {
       return assignments.filter((a) => a.employeeId !== action.payload);
     case "DELETE_BY_SHIFT":
       return assignments.filter((a) => a.shiftId !== action.payload);
+    case "REPLACE":
+      return action.payload;
     default:
       return assignments;
   }
@@ -115,6 +117,14 @@ export default function useAssignments(shifts = [], currentWeek = "") {
     [dispatch],
   );
 
+  // remplacer toutes les assignations du backup
+  const replaceAssignments = useCallback(
+    (newAssignments) => {
+      dispatch({ type: "REPLACE", payload: newAssignments });
+    },
+    [dispatch],
+  );
+
   return {
     assignments,
     weeklyAssignments,
@@ -123,5 +133,6 @@ export default function useAssignments(shifts = [], currentWeek = "") {
     deleteAssignment,
     deleteAssignmentsByEmployee,
     deleteAssignmentsByShift,
+    replaceAssignments,
   };
 }

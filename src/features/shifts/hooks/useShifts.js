@@ -33,10 +33,19 @@ export default function useShifts() {
     [setShifts],
   );
 
+  // replace all shifts with the backup
+  const replaceShifts = useCallback(
+    (newShifts) => {
+      setShifts(newShifts);
+    },
+    [setShifts],
+  );
+
   return {
     shifts,
     updateShift,
     addShift,
     deleteShift,
+    replaceShifts,
   };
 }
