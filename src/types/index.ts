@@ -10,6 +10,13 @@ export type Employee = {
 // --- Shift ---
 export type ShiftType = "am" | "pm" | "full" | "split";
 
+export type ShiftTimes = {
+  startTime: string; // "07:00"
+  endTime: string; // "17:00"
+  breakStart?: string; // "12:00"
+  breakEnd?: string; // "14:00"
+};
+
 export type ShiftTypeConfig = {
   label: string;
   emoji: string;

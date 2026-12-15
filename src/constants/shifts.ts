@@ -1,5 +1,12 @@
 import type { Shift, ShiftType, ShiftTypeConfig } from "@/types";
 
+// --- Classification thresholds (minutes since midnight) ---
+
+/** a shift ending at or before this time is "am" (15:00) */
+export const AM_MAX_END_MINUTES = 900;
+/** a shift starting at or after this time is "pm" (12:00) */
+export const PM_MIN_START_MINUTES = 720;
+
 // --- Shift Type Config (UI: label, emoji, order, colorClass) ---
 
 export const SHIFT_TYPE_CONFIG: Record<ShiftType, ShiftTypeConfig> = {

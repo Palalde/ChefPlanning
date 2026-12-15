@@ -1,5 +1,15 @@
-import type { Shift, ShiftType, ShiftTypeConfig, HoursSummary } from "@/types";
-import { SHIFT_TYPE_CONFIG } from "@/constants/shifts";
+import type {
+  Shift,
+  ShiftType,
+  ShiftTimes,
+  ShiftTypeConfig,
+  HoursSummary,
+} from "@/types";
+import {
+  AM_MAX_END_MINUTES,
+  PM_MIN_START_MINUTES,
+  SHIFT_TYPE_CONFIG,
+} from "@/constants/shifts";
 import { timeToMinutes } from "./timeUtils";
 
 // --- Local Types ---
@@ -10,6 +20,19 @@ type ShiftGroup = ShiftTypeConfig & {
 };
 
 // --- Functions ---
+
+// classify the type of a shift between am / pm / full / split
+
+export function classifyShift(times: ShiftTimes): ShiftType {
+  if (times.breakStart && times.breakEnd) return "split";
+  const start = timeToMinutes(times.startTime);
+  const end = timeToMinutes(times.endTime);
+
+  if (start >= PM_MIN_START_MINUTES) return "pm";
+  if (end <= AM_MAX_END_MINUTES) return "am";
+
+  return "full";
+}
 
 // --- Helpers for groupShiftsByType ---
 

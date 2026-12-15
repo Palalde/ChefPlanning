@@ -6,7 +6,11 @@ export {
   hoursMinutesToMinutes,
   formatMinutesToDisplay,
 } from "./timeUtils";
-export { calcShiftAmPm, groupShiftsByType } from "./shiftUtils";
+export {
+  calcShiftAmPm,
+  classifyShift,
+  groupShiftsByType,
+} from "./shiftUtils";
 export {
   nowDateTime,
   formatLocalIso,
